@@ -1,0 +1,17 @@
+{
+  "name": "photo-webp",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build:wasm": "wasm-pack build --target web --release --out-dir public/pkg --out-name photo_webp",
+    "build": "npm run build:wasm && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "jszip": "^3.10.1"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0"
+  }
+}

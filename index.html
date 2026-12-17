@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Photo to WebP</title>
+
+    <style>
+      body {
+        max-width: 760px;
+        margin: 60px auto;
+        padding: 0 24px;
+        font-family: system-ui, sans-serif;
+        color: #18322c;
+        background: #f6f8f5;
+      }
+
+      #drop-zone {
+        display: block;
+        margin: 28px 0;
+        padding: 48px 24px;
+        text-align: center;
+        border: 2px dashed #719187;
+        border-radius: 16px;
+        background: white;
+      }
+
+      #drop-zone.dragging {
+        background: #e0f1e8;
+        border-color: #176d50;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      button {
+        padding: 10px 16px;
+        cursor: pointer;
+      }
+
+      button:disabled {
+        cursor: default;
+      }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 16px;
+      }
+
+      li {
+        margin: 14px 0;
+        overflow-wrap: anywhere;
+      }
+
+      a {
+        color: #176d50;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Photo to WebP</h1>
+    <p>Convert JPEG and PNG photos locally. Your photos stay on your device.</p>
+
+    <div class="controls">
+      <label for="quality">
+        Quality: <output id="quality-value">80</output>
+      </label>
+      <input id="quality" type="range" min="1" max="100" value="80" />
+    </div>
+
+    <label id="drop-zone">
+      <p>Drop JPEG or PNG photos here</p>
+      <input id="files" type="file" accept="image/jpeg,image/png" multiple />
+    </label>
+
+    <button id="download-all" disabled>Download all as ZIP</button>
+
+    <p id="status" role="status">Ready.</p>
+    <ul id="results"></ul>
+
+    <script type="module" src="/web/main.js"></script>
+  </body>
+</html>
